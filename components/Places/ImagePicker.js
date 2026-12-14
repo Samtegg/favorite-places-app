@@ -51,32 +51,38 @@ function ImagePicker() {
   let imagePreview = <Text>No image taken yet</Text>;
 
   if (pickedImage) {
-    imagePreview = <Image style={styles.image} source={{uri: pickedImage}} />
+    imagePreview = <Image style={styles.image} source={{ uri: pickedImage }} />;
   }
 
   return (
     <View>
       <View style={styles.imagePreview}>{imagePreview}</View>
-      <OutlinedButton icon="camera" title="Take Image" onPress={takeImageHandler}>Take Image</OutlinedButton>
+      <OutlinedButton
+        icon="camera"
+        title="Take Image"
+        onPress={takeImageHandler}
+      >
+        Take Image
+      </OutlinedButton>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-    imagePreview: {
-        width: '100%',
-        height: 200,
-        marginVertical: 8,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: Colors.primary100,
-        borderRadius: 4
-    },
-    image: {
-        width: '100%',
-        height: '100%',
-
-    }
-})
+  imagePreview: {
+    width: "100%",
+    height: 200,
+    marginVertical: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: Colors.primary100,
+    borderRadius: 4,
+    overflow: "hidden",
+  },
+  image: {
+    width: "100%",
+    height: "100%",
+  },
+});
 
 export default ImagePicker;
