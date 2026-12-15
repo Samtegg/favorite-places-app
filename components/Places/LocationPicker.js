@@ -7,14 +7,14 @@ import {
   PermissionStatus,
 } from "expo-location";
 import { useEffect, useState } from "react";
-import { getMapPreview } from "../../util/location";
+import { getAddress, getMapPreview } from "../../util/location";
 import {
   useIsFocused,
   useNavigation,
   useRoute,
 } from "@react-navigation/native";
 
-function LocationPicker() {
+function LocationPicker({ onPickLocation }) {
   const route = useRoute();
   const navigation = useNavigation();
   const [pickedLocation, setPickedLocation] = useState();
@@ -32,6 +32,22 @@ function LocationPicker() {
       setPickedLocation(mapPickedLocation);
     }
   }, [route, isFocused]);
+
+  useEffect(() => {
+    async function handleLocation() {
+      if (pickedLocation) {
+        let address = "";
+        try {
+          address = await getAddress(pickedLocation.lat, pickedLocation.lng);
+        } catch (error) {
+          console.warn("Could not fetch address:", error.message);
+        }
+        onPickLocation({ ...pickedLocation, address: address });
+      }
+    }
+
+    handleLocation();
+  }, [pickedLocation, onPickLocation]);
 
   async function verifyPermission() {
     if (

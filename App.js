@@ -7,10 +7,33 @@ import AddPlace from "./screens/AddPlace";
 import MapScreen from "./screens/Map";
 import IconButton from "./components/UI/IconButton";
 import { Colors } from "./constants/colors";
+import { useEffect, useState } from "react";
+import { init } from "./util/database";
+import { ActivityIndicator, View } from "react-native";
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
+  const [dbInitialized, setDbInitialized] = useState(false)
+  useEffect(() => {
+    init().then(() => {
+      setDbInitialized(true)
+      console.log('db initialized');
+      
+    }).catch(err => {
+      console.log(err);
+      
+    });
+  }, [])
+
+  if(!dbInitialized){
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" color={Colors.primary500} />
+      </View>
+    );
+  }
+
   return (
     <>
       <StatusBar style="dark" />
