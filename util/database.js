@@ -1,4 +1,5 @@
 import * as SQLite from "expo-sqlite";
+import { Place } from "../models/place";
 
 const databasePromise = SQLite.openDatabaseAsync("places.db");
 
@@ -32,4 +33,40 @@ export async function insertPlace(place) {
   );
 
   return result;
+}
+
+export async function fetchPlaces() {
+  const database = await databasePromise;
+
+  const rows = await database.getAllAsync(`SELECT * FROM places`);
+
+  return rows.map(
+    (row) =>
+      new Place(
+        row.title,
+        row.imageUri,
+        { address: row.address, lat: row.lat, lng: row.lng },
+        row.id,
+      ),
+  );
+}
+
+export async function fetchPlaceDetails(id) {
+  const database = await databasePromise;
+
+  const row = await database.getFirstAsync(
+    `SELECT * FROM places WHERE id = ?`,
+    [id],
+  );
+
+  if (!row) {
+    return null;
+  }
+
+  return new Place(
+    row.title,
+    row.imageUri,
+    { address: row.address, lat: row.lat, lng: row.lng },
+    row.id,
+  );
 }

@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Colors } from "../../constants/colors";
 import ImagePicker from "./ImagePicker";
 import LocationPicker from "./LocationPicker";
@@ -24,6 +24,14 @@ function PlaceForm({onCreatePlace}) {
   }, [])
 
   function savePlaceHandler() {
+    if (!enteredTitle.trim() || !selectedImage || !pickedLocation) {
+      Alert.alert(
+        "Missing information",
+        "Please enter a title, take an image, and pick a location.",
+      );
+      return;
+    }
+
     const placeData = new Place(enteredTitle, selectedImage, pickedLocation )
     onCreatePlace(placeData)
   }
