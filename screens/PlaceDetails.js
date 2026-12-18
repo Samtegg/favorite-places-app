@@ -13,28 +13,37 @@ function PlaceDetails({ route, navigation }) {
   }
 
   const [fetchedPlace, setFetchedPlace] = useState();
+  const [errorMessage, setErrorMessage] = useState();
 
   const selectedPlaceId = route.params.placeId;
 
   useEffect(() => {
     async function loadPlaceData() {
       try {
+        console.log("[PlaceDetails] loading id:", selectedPlaceId, typeof selectedPlaceId);
         const place = await fetchPlaceDetails(selectedPlaceId);
+        console.log("[PlaceDetails] result:", place);
+        if (!place) {
+          setErrorMessage(`No place found with id ${selectedPlaceId}.`);
+          return;
+        }
         setFetchedPlace(place);
+        navigation.setOptions({ title: place.title });
       } catch (error) {
         console.warn("Could not load place:", error.message);
+        setErrorMessage(error.message);
       }
     }
 
     loadPlaceData();
-  }, [selectedPlaceId]);
+  }, [selectedPlaceId, navigation]);
 
   if (!fetchedPlace) {
     return (
       <View style={styles.fallback}>
-        <Text>Loading place data...</Text>
+        <Text>{errorMessage ?? "Loading place data..."}</Text>
       </View>
-    ); 
+    );
   }
 
   return (
